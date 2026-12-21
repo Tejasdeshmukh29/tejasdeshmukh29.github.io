@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tejas Deshmukh | Java Backend Developer</title>
+  <meta name="description" content="Portfolio of Tejas Deshmukh, Java backend developer building secure, concurrent and scalable APIs with Spring Boot.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">TD</a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO: text on the left, circular photo on the right -->
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="eyebrow">Hi, I'm</p>
+        <h1>Tejas Deshmukh</h1>
+        <p class="role">Java Backend Developer</p>
+        <p class="intro">
+          Final-year B.Tech Information Technology student at Vishwakarma Institute of Technology, Pune.
+          I build secure, concurrent and fault-tolerant backend systems with Java and Spring Boot,
+          with a focus on distributed systems and scalable API design.
+        </p>
+        <div class="actions">
+          <a href="assets/resume.pdf" class="btn btn-primary" download>Download Resume</a>
+          <a href="#projects" class="btn">View Projects</a>
+        </div>
+      </div>
+
+      <div class="hero-photo">
+        <img src="assets/profile.jpg" alt="Photo of Tejas Deshmukh" width="600" height="600">
+      </div>
+    </section>
+
+    <!-- PROJECTS: main focus -->
+    <section id="projects" class="section container">
+      <h2>Backend Projects</h2>
+      <p class="section-sub">Systems I designed and tested for correctness under concurrency and load.</p>
+
+      <!-- Project 1 -->
+      <article class="project card">
+        <div class="project-info">
+          <h3>Dockerized Payment Gateway Simulator</h3>
+          <p class="tags">Java · Spring Boot · MySQL · Redis · Docker · JWT</p>
+          <ul>
+            <li>Payment lifecycle with Create, Authorize and Capture, and strict validation at each step.</li>
+            <li>Idempotent APIs that prevent duplicate transactions during concurrent retries.</li>
+            <li>ACID-compliant wallet with consistent balance updates.</li>
+            <li>JWT-secured APIs and HMAC-SHA256 signed webhooks.</li>
+            <li>Bucket4j rate limiting to reduce failures under load.</li>
+            <li>Containerised with Docker and Docker Compose.</li>
+          </ul>
+          <a href="https://github.com/Tejasdeshmukh29" class="link" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+
+        <!-- Animated explainer: payment states + token bucket (CSS only) -->
+        <div class="visual" aria-label="Animated diagram of payment states and token bucket rate limiting">
+          <p class="visual-title">Payment states</p>
+          <div class="flow">
+            <span class="step s1">CREATED</span>
+            <span class="arrow">→</span>
+            <span class="step s2">AUTHORIZE</span>
+            <span class="arrow">→</span>
+            <span class="step s3">CAPTURE</span>
+          </div>
+
+          <p class="visual-title">Token bucket rate limit</p>
+          <div class="bucket-wrap">
+            <div class="bucket">
+              <div class="water"></div>
+            </div>
+            <div class="requests">
+              <span class="req r1"></span>
+              <span class="req r2"></span>
+              <span class="req r3"></span>
+            </div>
+          </div>
+          <p class="caption">Requests take a token from the bucket. When it is empty, requests are rejected until it refills.</p>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project card">
+        <div class="project-info">
+          <h3>Rate-Limited Netty TCP Server with AWS S3</h3>
+          <p class="tags">Java · Netty · NIO · Redis · AWS S3 · IAM · TCP/IP</p>
+          <ul>
+            <li>Non-blocking TCP server using Netty's Reactor model on NIO event loops.</li>
+            <li>Custom channel pipeline: line framing, string codecs, rate limiter and command handler.</li>
+            <li>Distributed rate limiting with Redis atomic counters across global and per-client limits.</li>
+            <li>S3 uploads and downloads run on a worker pool so blocking calls never stall the event loop.</li>
+            <li>Load tested 2,000 file operations over 100 concurrent connections with zero failures.</li>
+            <li>Reached 70,000 requests/sec in HELLO-mode load testing before rate limiting was added (local, 1,000 concurrent connections).</li>
+          </ul>
+          <a href="https://github.com/Tejasdeshmukh29" class="link" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+
+        <!-- Animated explainer: request pipeline (CSS only) -->
+        <div class="visual" aria-label="Animated diagram of the Netty request pipeline">
+          <p class="visual-title">Request pipeline</p>
+          <div class="pipeline">
+            <div class="track"><span class="pulse"></span></div>
+            <div class="stages">
+              <span class="stage p1">Framing</span>
+              <span class="stage p2">Codec</span>
+              <span class="stage p3">Rate limit</span>
+              <span class="stage p4">Handler</span>
+            </div>
+          </div>
+          <p class="caption">Each client request passes through the pipeline on the event loop. S3 calls go to a worker pool.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- EXPERIENCE: small Eagle section -->
+    <section id="experience" class="section container">
+      <h2>Experience</h2>
+      <article class="card compact">
+        <h3>Eagle Enterprise Portal <span class="muted">· Sponsored Industry Project, 2026</span></h3>
+        <p>
+          Worked on an enterprise admin platform for Eagle Industrial Services, built with React.js and Express.js,
+          that brings Super Admin and LMS trainee management into one system. Also contributed to a RAG-based
+          AI Learning Assistant and real-time AI proctoring with MediaPipe Face Detection and Face Mesh.
+        </p>
+      </article>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section container">
+      <h2>Skills</h2>
+      <div class="skill-grid">
+        <div class="card compact">
+          <h3>Languages</h3>
+          <div class="chips">
+            <span>Java (primary)</span><span>SQL</span><span>Python</span><span>C</span><span>JavaScript</span>
+          </div>
+        </div>
+        <div class="card compact">
+          <h3>Backend</h3>
+          <div class="chips">
+            <span>Spring Boot</span><span>Spring Security</span><span>Spring Data JPA</span><span>REST APIs</span><span>JWT</span>
+          </div>
+        </div>
+        <div class="card compact">
+          <h3>Systems &amp; Data</h3>
+          <div class="chips">
+            <span>Multithreading</span><span>Netty (NIO)</span><span>TCP/IP</span><span>MySQL</span><span>Redis</span><span>Idempotency</span>
+          </div>
+        </div>
+        <div class="card compact">
+          <h3>Tools &amp; Cloud</h3>
+          <div class="chips">
+            <span>AWS (EC2, S3, IAM, Lambda)</span><span>Docker</span><span>Git</span><span>Maven</span><span>JMeter</span><span>Postman</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="section container">
+      <h2>Certifications</h2>
+      <div class="cert-grid">
+        <a class="card compact cert" href="assets/ibm-certificate.pdf" target="_blank" rel="noopener">
+          <h3>IBM Java Developer Professional Certificate</h3>
+          <p class="muted">Coursera · Sep 2025</p>
+          <p class="cert-link">View certificate →</p>
+        </a>
+        <a class="card compact cert" href="assets/cisco-certificate.pdf" target="_blank" rel="noopener">
+          <h3>Networking Basics</h3>
+          <p class="muted">Cisco Networking Academy · Jun 2025</p>
+          <p class="cert-link">View certificate →</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section container">
+      <h2>Education</h2>
+      <article class="card compact">
+        <h3>B.Tech in Information Technology</h3>
+        <p class="muted">Vishwakarma Institute of Technology, Pune · Expected 2027 · CGPA 8.72 / 10.0</p>
+      </article>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section container contact">
+      <h2>Let's connect</h2>
+      <p>I'm looking for internships in software development and backend engineering.</p>
+      <div class="actions">
+        <a href="mailto:mr.tejasdeshmukh29@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="https://github.com/Tejasdeshmukh29" class="btn" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/resume.pdf" class="btn" download>Resume</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Tejas Deshmukh</p>
+  </footer>
+
+</body>
+</html>
